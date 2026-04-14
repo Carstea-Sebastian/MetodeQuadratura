@@ -15,25 +15,27 @@ double deriv4_mid(Functie f, double a, double b) {
 }
 
 double deriv2_max(Functie f, double a, double b, int n) {
-    double h = (b - a) / n, maxVal = 0.0;
+    double h = (b - a) / n, max_val = 0.0;
     for (int i = 1; i < n; ++i) {
         double x = a + i * h;
-        double d2 = std::abs((f(x - h) - 2.0 * f(x) + f(x + h)) / (h * h));
-        if (d2 > maxVal) maxVal = d2;
+        double d2 = abs((f(x - h) - 2.0 * f(x) + f(x + h)) / (h * h));
+        if (d2 > max_val) 
+            max_val = d2;
     }
-    return maxVal;
+    return max_val;
 }
 
 double deriv4_max(Functie f, double a, double b, int n) {
-    double h = (b - a) / n, maxVal = 0.0;
+    double h = (b - a) / n, max_val = 0.0;
     for (int i = 2; i < n - 2; ++i) {
         double x = a + i * h;
-        double d4 = std::abs(
+        double d4 = abs(
             (f(x - 2 * h) - 4 * f(x - h) + 6 * f(x) - 4 * f(x + h) + f(x + 2 * h))
             / (h * h * h * h));
-        if (d4 > maxVal) maxVal = d4;
+        if (d4 > max_val)
+            max_val = d4;
     }
-    return maxVal;
+    return max_val;
 }
 
 double metTrapez(Functie f, double a, double b) {
@@ -144,10 +146,10 @@ Rezultat restNCInchis(Functie f, double a, double b) {
 
 double metNCRepetata(Functie f, double a, double b, int n) {
     double h = (b - a) / n;
-    double s = f(a) + f(b);
+    double suma = f(a) + f(b);
     for (int i = 1; i < n; ++i)
-        s += 2.0 * f(a + i * h);
-    return h / 2.0 * s;
+        suma += 2.0 * f(a + i * h);
+    return h / 2.0 * suma;
 }
 
 Rezultat restNCRepetata(Functie f, double a, double b, int n) {
@@ -162,20 +164,19 @@ Rezultat restNCRepetata(Functie f, double a, double b, int n) {
 }
 
 double metSimpsonRepetata(Functie f, double a, double b, int n) {
-    if (n % 2 != 0)
-        n++; 
+    if (n % 2 != 0) 
+        n++;
     double h = (b - a) / n;
-    double s = f(a) + f(b);
+    double suma = f(a) + f(b);
     for (int i = 1; i < n; ++i) {
         double x = a + i * h;
-        s += (i % 2 == 0) ? 2.0 * f(x) : 4.0 * f(x);
+        suma += (i % 2 == 0) ? 2.0 * f(x) : 4.0 * f(x);
     }
-    return h / 3.0 * s;
+    return h / 3.0 * suma;
 }
 
 Rezultat restSimpsonRepetata(Functie f, double a, double b, int n) {
-    if (n % 2 != 0)
-        n++;
+    if (n % 2 != 0) n++;
     double L = b - a;
     double h = L / n;
     Rezultat r;

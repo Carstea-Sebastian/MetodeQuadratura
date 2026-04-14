@@ -9,22 +9,22 @@ double f(double x) {
 }
 
 void afiseaza(const char* nume, Rezultat r) {
-    cout << "   [" << nume << "]\n";
-    cout << "     I[f]     = " << r.valoare << "\n";
-    cout << "     R[f]     = " << r.rest << "\n";
-    cout << "     |R| <=     " << r.margine << "\n";
-    cout << "     I + R    = " << r.total << "\n\n";
+    cout << "[" << nume << "]\n";
+    cout << " I[f] = " << r.valoare << "\n";
+    cout << " R[f] = " << r.rest << "\n";
+    cout << " |R| <= " << r.margine << "\n";
+    cout << " I + R = " << r.total << "\n\n";
 }
 
 int main() {
     double a, b;
-    int optiune, n;
+    int op, n;
 
-    cout << "=== Metode de integrare numerica ===\n\n";
-    cout << "Introduceti a: ";  cin >> a;
-    cout << "Introduceti b: ";  cin >> b;
+    cout << " Metode de integrare numerica \n\n";
+    cout << " Introduceti a: ";  cin >> a;
+    cout << " Introduceti b: ";  cin >> b;
 
-    cout << "\n--- Meniu ---\n";
+    cout << "\nMeniu : \n";
     cout << "1.  Metoda Trapezului\n";
     cout << "2.  Metoda Simpson\n";
     cout << "3.  Metoda Newton-Simpson\n";
@@ -36,12 +36,12 @@ int main() {
     cout << "9.  Metoda repetata Simpson\n";
     cout << "10. Toate rezultatele\n";
     cout << "Alegeti optiunea: ";
-    cin >> optiune;
+    cin >> op;
 
     cout << fixed << setprecision(8);
-    cout << "\n--- Rezultate ---\n\n";
+    cout << "\n Rezultate :\n\n";
 
-    switch (optiune) {
+    switch (op) {
 
     case 1:
         afiseaza("Trapez", restTrapez(f, a, b));
